@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIBuyer - პრემიუმ მუსიკალური პლეერი</title>
+    <style>
+        :root {
+            --shadow-color: rgba(0, 0, 0, 0.2);
+            --transition-speed: 0.3s;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        h1 {
+            color: #3a4a6d;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        .player-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            width: 100%;
+            max-width: 320px;
+        }
+        
+        .music-section {
+            width: 100%;
+            padding: 25px;
+            border-radius: 50px;
+            box-shadow: 
+                0 10px 20px var(--shadow-color),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 180px;
+            justify-content: center;
+        }
+        
+        .music-section::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: inherit;
+            filter: blur(20px);
+            z-index: -1;
+            opacity: 0.7;
+        }
+        
+        .music-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 30px var(--shadow-color),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+        
+        .music-section h2 {
+            margin: 0 0 10px 0;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            font-size: 1.4rem;
+            font-weight: 500;
+            z-index: 1;
+        }
+        
+        .music-section p {
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0 0 15px 0;
+            font-size: 0.9rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+        
+        #section1 {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            --shadow-color: rgba(255, 117, 140, 0.4);
+        }
+        
+        #section2 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --shadow-color: rgba(79, 172, 254, 0.4);
+        }
+        
+        #section3 {
+            background: linear-gradient(135deg, #f9d423 0%, #ff4e50 100%);
+            --shadow-color: rgba(249, 212, 35, 0.4);
+        }
+        
+        #section4 {
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            --shadow-color: rgba(161, 140, 209, 0.4);
+        }
+        
+        .audio-container {
+            width: 100%;
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 1;
+        }
+        
+        audio {
+            width: 90%;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            outline: none;
+        }
+        
+        .active {
+            box-shadow: 
+                0 0 0 3px white,
+                0 15px 30px var(--shadow-color),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            transform: translateY(-5px);
+        }
+        
+        .rewind-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .rewind-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <h1>AIBuyer - პრემიუმ მუსიკალური პლეერი</h1>
+    
+    <div class="player-container">
+        <div class="music-section" id="section1" onclick="toggleMusic('music1')">
+            <h2>ზრაბაააა</h2>
+            <p>მაჩვის კურკლი</p>
+            <div class="audio-container">
+                <audio id="music1" controls>
+                    <source src="music/music2. mp3.webm" type="audio/mpeg">
+                    თქვენი ბრაუზერი არ მხარს უჭერს აუდიო ელემენტს.
+                </audio>
+                <button class="rewind-btn" onclick="rewindMusic('music1', event)">გადახვევა ↺</button>
+            </div>
+        </div>
+        
+        <div class="music-section" id="section2" onclick="toggleMusic('music2')">
+            <h2>პოპ მუსიკა</h2>
+            <p>აქტუალური პოპ სიმღერები</p>
+            <div class="audio-container">
+                <audio id="music2" controls>
+                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+                    თქვენი ბრაუზერი არ მხარს უჭერს აუდიო ელემენტს.
+                </audio>
+                <button class="rewind-btn" onclick="rewindMusic('music2', event)">გადახვევა ↺</button>
+            </div>
+        </div>
+        
+        <div class="music-section" id="section3" onclick="toggleMusic('music3')">
+            <h2>როკ მუსიკა</h2>
+            <p>კლასიკური როკ ჰიტები</p>
+            <div class="audio-container">
+                <audio id="music3" controls>
+                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mpeg">
+                    თქვენი ბრაუზერი არ მხარს უჭერს აუდიო ელემენტს.
+                </audio>
+                <button class="rewind-btn" onclick="rewindMusic('music3', event)">გადახვევა ↺</button>
+            </div>
+        </div>
+        
+        <div class="music-section" id="section4" onclick="toggleMusic('music4')">
+            <h2>ელექტრონული</h2>
+            <p>ენერგიული ელექტრონული ბიტები</p>
+            <div class="audio-container">
+                <audio id="music4" controls>
+                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" type="audio/mpeg">
+                    თქვენი ბრაუზერი არ მხარს უჭერს აუდიო ელემენტს.
+                </audio>
+                <button class="rewind-btn" onclick="rewindMusic('music4', event)">გადახვევა ↺</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ცვლადი მიმდინარე მუსიკის შესანახად
+        let currentPlaying = null;
+        
+        function toggleMusic(musicId) {
+            const music = document.getElementById(musicId);
+            const section = document.getElementById(musicId.replace('music', 'section'));
+            
+            // თუ ეს უკვე დაკვრაშია მუსიკა
+            if (currentPlaying === musicId) {
+                if (music.paused) {
+                    music.play();
+                } else {
+                    music.currentTime = 0; // გადახვევა დასაწყისში
+                    music.play();
+                }
+                return;
+            }
+            
+            // გავაჩეროთ ყველა სხვა მუსიკა
+            const allAudios = document.getElementsByTagName('audio');
+            for (let i = 0; i < allAudios.length; i++) {
+                if (allAudios[i].id !== musicId) {
+                    allAudios[i].pause();
+                    allAudios[i].currentTime = 0;
+                }
+            }
+            
+            // წინა აქტიური სექციის მოხსნა
+            const activeSections = document.getElementsByClassName('active');
+            for (let i = 0; i < activeSections.length; i++) {
+                activeSections[i].classList.remove('active');
+            }
+            
+            // ახალი მუსიკის დაკვრა და აქტიური სექციის მონიშვნა
+            music.currentTime = 0;
+            music.play();
+            section.classList.add('active');
+            currentPlaying = musicId;
+        }
+        
+        function rewindMusic(musicId, event) {
+            // გავაჩეროთ event-ის გავრცელება რომ სექციაზე კლიკი არ მოხდეს
+            event.stopPropagation();
+            
+            const music = document.getElementById(musicId);
+            music.currentTime = 0;
+            
+            // თუ მუსიკა უკვე დაკვრაშია, გადახვევის შემდეგ განაგრძოს დაკვრა
+            if (!music.paused) {
+                music.play();
+            }
+        }
+    </script>
+</body>
+</html>
